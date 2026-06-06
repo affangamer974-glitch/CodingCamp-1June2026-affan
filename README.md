@@ -1,2 +1,2 @@
-# CodingCamp-1June2026-affan
+# CodingCamp-1June26-affan
 Mini Coding Project
