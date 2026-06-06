@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Theme toggle — top-right corner -->
+    <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" title="Toggle light/dark mode">
+        🌙
+    </button>
+
+    <main>
+        <!-- Greeting Widget -->
+        <header id="greeting-widget">
+            <section aria-label="Greeting">
+                <p id="greeting-text"></p>
+                <p id="greeting-time"></p>
+                <p id="greeting-date"></p>
+                <!-- Challenge 2: Custom name input -->
+                <div class="greeting-name-row">
+                    <label for="greeting-name-input" class="sr-only">Your name</label>
+                    <input
+                        type="text"
+                        id="greeting-name-input"
+                        maxlength="50"
+                        placeholder="Enter your name…"
+                        aria-label="Enter your name for a personalised greeting"
+                    />
+                </div>
+            </section>
+        </header>
+
+        <!-- Focus Timer Widget -->
+        <section id="timer-widget" aria-label="Focus Timer">
+            <div id="timer-display">25:00</div>
+            <div id="timer-alert" role="alert" aria-live="assertive" hidden></div>
+            <!-- Challenge 3: Custom Pomodoro duration -->
+            <div class="timer-duration-row">
+                <label for="timer-duration-input">Focus duration (min):</label>
+                <input
+                    type="number"
+                    id="timer-duration-input"
+                    min="1"
+                    max="120"
+                    value="25"
+                    aria-label="Set focus timer duration in minutes"
+                />
+                <button id="timer-set-btn" type="button">Set</button>
+            </div>
+            <div class="timer-controls">
+                <button id="timer-start-btn" type="button">Start</button>
+                <button id="timer-stop-btn" type="button" disabled>Stop</button>
+                <button id="timer-reset-btn" type="button">Reset</button>
+            </div>
+        </section>
+
+        <!-- To-Do List Widget -->
+        <section id="todo-widget" aria-label="To-Do List">
+            <div class="todo-input-row">
+                <label for="task-input" class="sr-only">New task description</label>
+                <input
+                    type="text"
+                    id="task-input"
+                    maxlength="200"
+                    placeholder="Add a new task…"
+                    aria-describedby="task-error"
+                />
+                <button id="add-task-btn" type="button">Add</button>
+            </div>
+            <p id="task-error" role="alert" aria-live="polite"></p>
+            <!-- Challenge 5: Sort controls -->
+            <div class="todo-sort-row">
+                <span class="sort-label">Sort:</span>
+                <button id="sort-alpha-btn" type="button" class="sort-btn" aria-pressed="false">A–Z</button>
+                <button id="sort-status-btn" type="button" class="sort-btn" aria-pressed="false">Status</button>
+                <button id="sort-none-btn" type="button" class="sort-btn" aria-pressed="true">Default</button>
+            </div>
+            <ul id="task-list" aria-label="Task list"></ul>
+        </section>
+
+        <!-- Quick Links Widget -->
+        <section id="quicklinks-widget" aria-label="Quick Links">
+            <div class="quicklinks-form">
+                <div class="quicklinks-field">
+                    <label for="link-label-input">Label</label>
+                    <input
+                        type="text"
+                        id="link-label-input"
+                        maxlength="50"
+                        placeholder="Label"
+                        aria-describedby="link-label-error"
+                    />
+                    <p id="link-label-error" role="alert" aria-live="polite"></p>
+                </div>
+                <div class="quicklinks-field">
+                    <label for="link-url-input">URL</label>
+                    <input
+                        type="url"
+                        id="link-url-input"
+                        maxlength="2048"
+                        placeholder="https://example.com"
+                        aria-describedby="link-url-error"
+                    />
+                    <p id="link-url-error" role="alert" aria-live="polite"></p>
+                </div>
+                <button id="add-link-btn" type="button">Add Link</button>
+                <p id="links-limit-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div id="links-container" aria-label="Saved links"></div>
+        </section>
+    </main>
+</body>
+</html>
